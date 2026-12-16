@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,4 +22,4 @@ CATEGORICAL = [
 ]
 FEATURES = NUMERIC + CATEGORICAL
 LABELS = ["Needs support", "Developing", "Strong"]
-PORT = 5000
+PORT = int(os.getenv("PORT", "5000"))

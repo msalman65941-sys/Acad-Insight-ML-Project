@@ -1,5 +1,5 @@
 """Run this file from VS Code. Flask when installed; built-in HTTP fallback otherwise."""
-
+import os
 import json, csv, io, sqlite3, mimetypes
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, unquote
@@ -179,7 +179,7 @@ def run():
 
             do_GET = do_POST = do_DELETE = handle_request
 
-        server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+        server = ThreadingHTTPServer((os.getenv("HOST", "127.0.0.1"), PORT), Handler)
         print(
             f"AcadInsight running (built-in local server): http://127.0.0.1:{PORT}",
             flush=True,
@@ -205,7 +205,7 @@ def run():
             return Response(body, status=status, content_type=mime)
 
         print(f"AcadInsight running (Flask): http://127.0.0.1:{PORT}", flush=True)
-        app.run(host="127.0.0.1", port=PORT, debug=False, use_reloader=False)
+        app.run(host=os.getenv("HOST", "127.0.0.1"), port=PORT, debug=False, use_reloader=False)
 
 
 if __name__ == "__main__":
