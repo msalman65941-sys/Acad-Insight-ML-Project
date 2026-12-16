@@ -1,50 +1,270 @@
-# AcadInsight — PFAI Final Project
-**Smart Student Performance Prediction & Academic Analytics System**  
-Riphah International University | BS AI, Semester 3 | AI/3-1 | Programming for Artificial Intelligence (PFAI) | Instructor: Musharraf  
-Muhammad Salman (72373), Shan (72387), Shaheryar Khan (72775)
+# AcadInsight
 
-## PFAI team and layer responsibilities
+### Smart Student Performance Prediction & Academic Analytics System
 
-Muhammad Salman is the repository owner and integration lead. The following is the proposed maintenance and review assignment for the three existing layers; it is not a reconstruction of past individual authorship.
+**Programming for Artificial Intelligence (PFAI) — Final Semester Project**  
+Riphah International University · Faculty of Computing · BS Artificial Intelligence · Semester 3 · AI/3-1 · Fall 2026
 
-| Layer | Assigned member | GitHub | Working branch |
-|---|---|---|---|
-| Layer1 — Frontend | Muhammad Salman (72373) | [@msalman65941-sys](https://github.com/msalman65941-sys) | `salman/layer1-frontend` |
-| Layer2 — Data and ML artifacts | Shan (72387) | [@ShanShahidAI](https://github.com/ShanShahidAI) | `shan/layer2-data-ml` |
-| Layer3 — Python backend, training and integration | Shaheryar Khan (72775) | [@Vincenzo-ai-sys](https://github.com/Vincenzo-ai-sys) | `shaheryar/layer3-backend` |
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?logo=vercel&logoColor=white)](https://acad-insight-ml-project-4y45.vercel.app/)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Backend-Flask-000000?logo=flask)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.8.0-F7931E?logo=scikitlearn&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)
+![Accuracy](https://img.shields.io/badge/Test_Accuracy-86.07%25-16866B)
 
-See [PFAI team responsibilities and collaboration](Documentations/PFAI_TEAM_RESPONSIBILITIES.md). Each member should review and confirm their actual contribution before presenting it as original authorship.
+**[Open the AcadInsight web application](https://acad-insight-ml-project-4y45.vercel.app/)** · [ML evaluation results](TEST_RESULTS.md) · [Research notebook](Layer3/AcadInsight.ipynb)
 
-## Run in VS Code (Windows)
-1. Extract the ZIP. Open the `AcadInsight` folder in VS Code (File > Open Folder).
-2. Install Python 3.11–3.13 (3.13 was used for training), and the Microsoft Python extension. Choose your interpreter in VS Code.
-3. Open the integrated terminal at the project root. Run `python -m pip install -r requirements.txt` (if Windows uses the `py` launcher, use `py -m pip ...`). Optional: create and select a virtual environment first.
-4. Open `Layer3/app.py`, click **Run Python File**, or run `python Layer3/app.py`.
-5. Ctrl+click the URL printed in the terminal: **http://127.0.0.1:5000**. Keep terminal open. Stop with Ctrl+C.
+---
 
-The included fitted models are loaded once at startup. No retraining is needed for normal use. If a library version mismatch occurs, install the pinned versions above or retrain with the versions you use. If Flask is unavailable but core numerical packages are installed, the same app runs using the built-in local HTTP server. Port 5000 must be free. Only local loopback access is enabled. No online deployment, authentication or real university integration is included.
+## 01 · Project overview
 
-## Three layers
-- **Layer1**: shared HTML shell, CSS, JavaScript navigation and twelve frontend views (rendered in `main.js`). Browser sends JSON requests and renders responses. No CDN or internet needed after setup.
-- **Layer2**: original dataset, cleaned dataset (missing predictors intentionally retained for pipeline imputation), three winning fitted pipelines, actual prediction exports, nine plots, validation/test results, SQLite database.
-- **Layer3**: `app.py` (API + server), `config.py` (paths and feature list), `preprocessing.py` (cleaning + sklearn transformers), `train.py` (ML experiments), `prediction.py` (inference), `analytics.py` (GPA/attendance/IF–THEN advice), `database.py` (SQLite), `AcadInsight.ipynb` (research walk-through with saved outputs), `tests/test_project.py`.
+AcadInsight is a machine learning-powered web application designed to estimate student exam performance, analyze academic records and support informed study planning. It combines supervised and unsupervised learning with academic management tools in a single browser-based interface.
 
-## Demo sequence
-1. Open Overview, Dataset Explorer and Model Lab; show the actual data, confusion matrix and model comparisons.
-2. Open AI Predictor and submit default or changed learning inputs. It saves an actual predicted exam score, classification, probability estimates and behavior cluster. Compare two scenarios in What-if Analysis.
-3. Add a fictional student in Students. Set prior GPA and total prior graded credits, if any. In Academics add a subject and its assessment components (quiz, assignment, midterm, final etc.). Weights must add to 100% for a completed grade; for example 10+10+30+50. GPA and CGPA use credit weighting and a clearly marked demo grading table. Pending subjects are excluded.
-4. In Attendance, record held and attended classes by date and adjust the warning threshold. Reports & History exports prediction CSVs; Model Lab exports model results and held-out predictions. Study Guidance reads saved predictions and applies simple rules.
-5. Student Clusters displays behavior profile averages and silhouette analysis. Low silhouette means exploratory overlapping groups, not performance labels.
+The project demonstrates the complete PFAI workflow: data preparation, exploratory data analysis (EDA), model training and evaluation, model selection, saved-pipeline inference, frontend/backend integration and cloud deployment configuration.
 
-## Training and notebook
-`python Layer3/train.py` recreates all ML files, figures and metrics. Open `Layer3/AcadInsight.ipynb` in VS Code with Jupyter extension and the same interpreter. Its default cells inspect the included actual results; set `RETRAIN = True` in the training cell to rerun the same pipeline. Restart the server after retraining.
+### Key capabilities
 
-- Source: user-uploaded `StudentPerformanceFactors.csv` (Kaggle Student Performance Factors, https://www.kaggle.com/datasets/lainguyn123/student-performance-factors). 6,607 rows, 20 columns, 235 missing cells and no exact duplicates. One target score 101 excluded, leaving 6,606. No missing target. Data provenance and real-world applicability not independently verified.
-- Ten predictors selected in advance: Hours_Studied, Attendance, Previous_Scores, Sleep_Hours, Tutoring_Sessions, Physical_Activity, Motivation_Level, Access_to_Resources, Parental_Involvement and Teacher_Quality. The remaining fields are not used by the models. `Exam_Score` is never a predictor. Category target is derived from score: <65 Needs support, 65–69 Developing, >=70 Strong. These are project-specific bands, not university grades. No prediction for an official grade/GPA. Inputs restricted to observed training ranges, so attendance below 60 is outside the ML form but can be recorded manually.
-- Stratified 70/15/15 split (seed 42); fit median/mode imputation, standard scaling and one-hot encoding on training rows only. Train/validation/test counts: 4624/991/991. Each supervised model uses the same split. Select based on validation F1-Macro (higher) or RMSE (lower); report test results of only the winners. Baselines are simple dummy estimators, not additional candidate models. No cross-validation or extensive tuning performed.
-- Classification: Logistic Regression, Decision Tree, Random Forest. Regression: Linear Regression, Decision Tree, Random Forest. K-Means: k=2–5, select highest validation silhouette; numeric features only. Only winners are serialized. Clustering profiles summarize the full clean dataset for descriptive purposes.
-- Models are independent, so predicted category can differ from the band of the predicted numerical score. Probability is not calibrated certainty; what-if output is association, not causation. Regression predictions clipped only at inference to 0–100 (test metrics use raw outputs). Recommendations are simple rules, not an AI diagnosis.
-- GPA, CGPA and attendance use actual local entries, not the Kaggle dataset. Prior GPA represents cumulative GPA over all prior graded credits. The grading table is illustrative, not Riphah's official policy. This prototype does not implement multi-semester archiving, login, encryption, OpenCV, or online hosting.
+- Predict a numerical exam score and a performance category using trained models.
+- Explore alternative study scenarios through a What-If Simulator.
+- Group similar learning profiles using K-Means clustering.
+- Manage student records, subjects, assessments and attendance.
+- Calculate credit-weighted GPA and CGPA independently of ML predictions.
+- Visualize dataset statistics, model results and prediction history.
+- Generate rule-based study recommendations and export CSV reports.
 
-## Testing
-From project root: `python -m unittest discover -s Layer3/tests -v`. Tests use a temporary database. See `TEST_RESULTS.md` for build verification. Local-only educational use; use fictional records. Do not load untrusted `.joblib` files.
+## 02 · Team and layer ownership
+
+**Submitted to:** Musharraf  
+**Course:** Programming for Artificial Intelligence (PFAI)
+
+| Team member | SAP ID | Assigned layer | Responsibility | GitHub |
+| :--- | :---: | :--- | :--- | :--- |
+| **Muhammad Salman** | 72373 | **Layer1 — Frontend** | User interface, dashboard, navigation, forms, charts and frontend integration | [@msalman65941-sys](https://github.com/msalman65941-sys) |
+| **Shan** | 72387 | **Layer2 — Data & ML assets** | Dataset organization, saved models, prediction exports, figures and evaluation artifacts | [@ShanShahidAI](https://github.com/ShanShahidAI) |
+| **Shaheryar Khan** | 72775 | **Layer3 — Source code** | Python backend, preprocessing, ML training, inference, academic calculations and API integration | [@Vincenzo-ai-sys](https://github.com/Vincenzo-ai-sys) |
+
+Layer ownership is recorded as reported by the team for its project presentation and ongoing maintenance; this is not an independently audited history of individual code authorship. Muhammad Salman is the repository owner and integration lead. The three layers operate together as one application.
+
+[Team responsibilities and collaboration notes](Documentations/PFAI_TEAM_RESPONSIBILITIES.md)
+
+## 03 · System architecture
+
+```mermaid
+flowchart LR
+    U[Student / User] <--> L1["Layer1 · Frontend<br/>HTML · CSS · JavaScript"]
+    L1 <-->|HTTP / JSON| L3["Layer3 · Python backend<br/>Flask · ML inference · Analytics"]
+    L3 <-->|Load models / read and write| L2["Layer2 · Data and ML assets<br/>CSV · Joblib · Figures · SQLite"]
+    V["Vercel · root app.py"] --> L3
+```
+
+The frontend communicates with Python through HTTP requests. The backend validates input, loads fitted ML pipelines and returns results as JSON. The original frontend is served by the Flask application; Vercel uses the root-level Flask adapter rather than a rewritten Streamlit interface.
+
+### Repository structure
+
+```text
+Acad-Insight-ML-Project/
+├── Layer1/                      # Presentation layer
+│   ├── templates/              # Shared HTML shell
+│   └── static/                 # CSS, JavaScript and assets
+├── Layer2/                      # Data and ML artifacts
+│   ├── dataset/                # Original and cleaned CSV
+│   ├── models/                 # Three selected fitted pipelines
+│   ├── predictions/            # Prediction exports
+│   ├── figures/                # EDA and evaluation plots
+│   ├── results/                # Model comparison and metadata
+│   └── database/               # Local SQLite data
+├── Layer3/                      # Application and research code
+│   ├── AcadInsight.ipynb
+│   ├── app.py                  # Local application entry point
+│   ├── config.py
+│   ├── preprocessing.py
+│   ├── train.py
+│   ├── prediction.py
+│   ├── analytics.py
+│   ├── database.py
+│   └── tests/
+├── Documentations/              # Project collaboration documentation
+├── app.py                       # Vercel Flask entry point
+├── .python-version              # Python 3.12 for deployment
+├── requirements.txt
+├── TEST_RESULTS.md
+└── README.md
+```
+
+Core structure shown; ancillary files may also be present.
+
+## 04 · Application modules
+
+| Academic management | Machine learning | Analytics and reporting |
+| --- | --- | --- |
+| Overview Dashboard | AI Performance Predictor | Dataset Explorer |
+| Student Management | What-If Simulator | ML Model Lab |
+| Academic Management | Student Clustering | Reports & History |
+| GPA / CGPA Calculator | Smart Recommendations | |
+| Attendance Analyzer | | |
+
+The twelve views share a common interface. GPA, CGPA and attendance use entered academic records, while score/category predictions use the trained models. Recommendations are rule-based.
+
+## 05 · Dataset and preprocessing
+
+**Dataset:** [Student Performance Factors — Kaggle](https://www.kaggle.com/datasets/lainguyn123/student-performance-factors)
+
+| Dataset statistic | Value |
+| --- | ---: |
+| Original records | 6,607 |
+| Cleaned records | 6,606 |
+| Original columns | 20 |
+| Missing cells (raw dataset) | 235 |
+| Exact duplicate rows | 0 |
+| Selected input features | 10 |
+| Training / validation / test | 4,624 / 991 / 991 |
+
+Six numerical inputs: study hours, attendance, previous scores, sleep hours, tutoring sessions and physical activity.
+
+Four categorical inputs: motivation level, access to resources, parental involvement and teacher quality.
+
+The regression target is `Exam_Score`. Classification uses project-defined score bands: **Needs support** (below 65), **Developing** (65–69), and **Strong** (70 or above). These are not official university grades.
+
+```mermaid
+flowchart LR
+    A[Raw CSV] --> B[Clean and define targets]
+    B --> C[Stratified 70/15/15 split]
+    C --> D[Fit preprocessing on training data]
+    D --> E[Train candidates]
+    E --> F[Select using validation metrics]
+    F --> G[Evaluate on held-out test]
+    G --> H[Save winning pipelines]
+```
+
+One invalid exam score of 101 was excluded. Numerical missing values are handled by median imputation; categorical missing values by most-frequent imputation. Standard scaling and one-hot encoding are applied within fitted pipelines. The exam score is excluded from prediction inputs to prevent target leakage. Random seed: 42.
+
+## 06 · Machine learning results
+
+### Classification — performance category
+
+| Model | Validation accuracy | Validation macro F1 |
+| --- | ---: | ---: |
+| **Logistic Regression (selected)** | **84.16%** | **84.03%** |
+| Random Forest | 81.23% | 80.94% |
+| Decision Tree | 69.93% | 70.38% |
+
+**Held-out test:** Accuracy **86.07%**, macro F1 **85.89%**, macro precision **84.49%**, macro recall **87.89%**. Macro F1 is used for selection because each category deserves equal weight despite class imbalance.
+
+### Regression — numerical exam score
+
+| Model | Validation RMSE | Validation MAE |
+| --- | ---: | ---: |
+| **Linear Regression (selected)** | **2.5484** | **0.9726** |
+| Random Forest | 2.6675 | 1.2032 |
+| Decision Tree | 2.9409 | 1.6434 |
+
+**Held-out test:** MAE **0.8891 marks**, RMSE **2.1830 marks**, R² **0.6775**. Lower validation RMSE determines the winner; R² measures explained variance, not classification accuracy.
+
+### Unsupervised learning — K-Means
+
+K values 2–5 were compared using six numerical features without target labels. **K=2** achieved the highest validation silhouette (0.1238); held-out silhouette was **0.1201**. The two clusters contain 3,322 and 3,284 cleaned records. Weak separation means clusters are exploratory profiles, not fixed academic-risk labels.
+
+All results above come from the saved project evaluation artifacts. [Detailed model metadata](Layer2/results/model_info.json) · [Test report](TEST_RESULTS.md)
+
+## 07 · Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, Flask, REST-style JSON endpoints |
+| Machine learning | Scikit-learn 1.8.0, Joblib |
+| Data processing | Pandas, NumPy, SciPy |
+| Visualization | Matplotlib, browser charts |
+| Local storage | SQLite |
+| Research | Jupyter Notebook, VS Code |
+| Version control & hosting | GitHub, Vercel |
+
+## 08 · Run locally in VS Code
+
+Use Python 3.12 or another compatible version (the original training environment used 3.13). Open the repository root in VS Code and select your Python interpreter.
+
+```powershell
+git clone https://github.com/msalman65941-sys/Acad-Insight-ML-Project.git
+cd Acad-Insight-ML-Project
+python -m pip install -r requirements.txt
+python Layer3/app.py
+```
+
+Open **http://127.0.0.1:5000** in your browser. Alternatively, run `Layer3/app.py` using the VS Code Python extension. Stop the server with Ctrl+C.
+
+The included fitted models load at startup. No retraining is required for normal use. Keep the pinned scikit-learn version to match the saved models.
+
+### Research notebook and retraining
+
+Open [AcadInsight.ipynb](Layer3/AcadInsight.ipynb) using the Jupyter extension. The notebook presents the saved experiments and outputs. Set `RETRAIN = True` in its training cell to recreate the experiments, or run:
+
+```powershell
+python Layer3/train.py
+python -m unittest discover -s Layer3/tests -v
+```
+
+Restart the application after retraining. Load only trusted Joblib artifacts.
+
+## 09 · Cloud deployment — Vercel
+
+**Project demo URL:** [acad-insight-ml-project-4y45.vercel.app](https://acad-insight-ml-project-4y45.vercel.app/)
+
+The repository includes a root-level Flask entry point for Vercel and a Python version file. It reuses Layer1, Layer2 and Layer3, preserving the original web interface.
+
+| Deployment setting | Value |
+| --- | --- |
+| Platform | Vercel |
+| Git repository | `msalman65941-sys/Acad-Insight-ML-Project` |
+| Branch | `main` |
+| Application preset | Flask |
+| Root directory | `./` |
+| Entry point | `app.py` (root) |
+| Python version | 3.12 (`.python-version`) |
+| Dependencies | `requirements.txt` |
+| Build/output settings | Framework defaults |
+
+To reproduce the deployment, import this repository into Vercel, select the Flask preset and root directory, then deploy. The root adapter exports the Flask `app` object, routes requests to the existing backend and caches the fitted predictor within each warm function instance.
+
+```mermaid
+flowchart LR
+    A[VS Code] -->|Commit and push| B[GitHub main]
+    B --> C[Vercel build]
+    C --> D[Flask serverless app]
+    D --> E[Original AcadInsight website]
+```
+
+The demo URL was supplied by the project team. The current hosted response and all cloud modules have not been independently verified during this README update.
+
+> [!IMPORTANT]
+> Vercel uses temporary SQLite storage at `/tmp/acadinsight.db`. Data may disappear or differ across function instances and deployments. Use fictional student records only. Persistent multi-user storage and authentication are not implemented.
+
+## 10 · Testing and demonstration
+
+The original build report records **8/8 passing automated tests**, an executed notebook, JavaScript syntax checks and successful local HTTP checks for all twelve pages. These are historical local test results, not a new cloud acceptance-test result.
+
+Suggested demonstration:
+
+1. Open the dashboard and review the Dataset Explorer and ML Model Lab.
+2. Submit inputs in the AI Predictor; the recorded default example is **66.77 / 100 — Developing**.
+3. Compare study scenarios in the What-If Simulator.
+4. Add a fictional student, record assessment weights and attendance, then calculate GPA/CGPA.
+5. Review clustering profiles, recommendations and export prediction history.
+
+[Read the original verification report](TEST_RESULTS.md).
+
+## 11 · Limitations and future improvements
+
+- Dataset provenance and generalization to actual university students are not independently verified.
+- Classification probabilities are estimates; score and category models can disagree.
+- What-if estimates do not establish causation. Clustering separation is weak.
+- GPA uses an illustrative grading policy rather than verified official Riphah rules.
+- No authentication or production-grade data security; cloud SQLite is temporary.
+- Future work: persistent cloud database, access controls, real institutional data validation and complete cloud/browser acceptance testing.
+
+## 12 · Academic purpose
+
+AcadInsight is an educational prototype developed for the **Programming for Artificial Intelligence (PFAI)** course at **Riphah International University**. It demonstrates applied machine learning, data analytics and full-stack application integration rather than a production student assessment system.
+
+**Muhammad Salman · Shan · Shaheryar Khan**
+
+BS Artificial Intelligence | Semester 3 | Fall 2026
