@@ -1,7 +1,19 @@
-# AcadInsight
+# AcadInsight — PFAI Final Project
 **Smart Student Performance Prediction & Academic Analytics System**  
-Riphah International University | BS AI, Semester 3 | AI/3-1 | Programming for AI (PFAI) | Instructor: Musharraf  
+Riphah International University | BS AI, Semester 3 | AI/3-1 | Programming for Artificial Intelligence (PFAI) | Instructor: Musharraf  
 Muhammad Salman (72373), Shan (72387), Shaheryar Khan (72775)
+
+## PFAI team and layer responsibilities
+
+Muhammad Salman is the repository owner and integration lead. The following is the proposed maintenance and review assignment for the three existing layers; it is not a reconstruction of past individual authorship.
+
+| Layer | Assigned member | GitHub | Working branch |
+|---|---|---|---|
+| Layer1 — Frontend | Muhammad Salman (72373) | [@msalman65941-sys](https://github.com/msalman65941-sys) | `salman/layer1-frontend` |
+| Layer2 — Data and ML artifacts | Shan (72387) | [@ShanShahidAI](https://github.com/ShanShahidAI) | `shan/layer2-data-ml` |
+| Layer3 — Python backend, training and integration | Shaheryar Khan (72775) | [@Vincenzo-ai-sys](https://github.com/Vincenzo-ai-sys) | `shaheryar/layer3-backend` |
+
+See [PFAI team responsibilities and collaboration](Documentations/PFAI_TEAM_RESPONSIBILITIES.md). Each member should review and confirm their actual contribution before presenting it as original authorship.
 
 ## Run in VS Code (Windows)
 1. Extract the ZIP. Open the `AcadInsight` folder in VS Code (File > Open Folder).
